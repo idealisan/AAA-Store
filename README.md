@@ -17,12 +17,50 @@ AAA-Store 是一个使用 [nsgo](https://github.com/nsgo-dev/nsgo) 库开发的�
 
 ## 技术栈
 
-- 开发语言与运行框架：以 [nsgo](https://github.com/nsgo-dev/nsgo) 为基础。
-- 目标平台：PC 桌面端。
+- 开发语言与运行框架：Go 1.27、[nsgo](https://github.com/nsgo-dev/nsgo) v0.6.0。
+- 目标平台：PC 桌面端；第一版使用模拟数据和模拟下载状态机。
+- 应用图标：`src/assets/app-icon.png`，由 `src/assets/assets.go` 通过 `go:embed` 内嵌。
+
+## 目录结构
+
+```
+src/
+  cmd/aaa-store/        程序入口
+  assets/               内嵌图标资源
+  internal/
+    app/                装配 Store、下载管理器、主界面
+    layout/             顶栏、侧栏、内容区壳层
+    pages/              首页、分类、详情、下载、设置页面
+    components/         通用 UI 组件
+    theme/              颜色、字号、间距、卡片样式
+    state/              共享 signal 与页面/任务状态
+    download/           下载状态机与后台模拟
+    data/               模拟应用和下载任务数据
+docs/                   调研、设计与架构文档
+dist/                   本地构建制品，不提交
+TMP/                    临时文件与调试输出，不提交
+```
+
+依赖方向为 `app → layout → pages → components → theme`，`download` 与 `state` 为页面提供领域逻辑和共享状态；`components` 不反向依赖页面、状态或下载管理器。详细约定见 [docs/0003-ui-architecture.md](docs/0003-ui-architecture.md)。
+
+## 运行与构建
+
+在本仓库的 `src/` 目录执行：
+
+```bash
+# 运行
+go run ./cmd/aaa-store
+
+# 测试
+go test ./...
+
+# 构建到仓库根目录 dist/
+go build -o ../dist/AAA-Store.exe ./cmd/aaa-store
+```
 
 ## 当前状态
 
-项目处于初始化与方案设计阶段，具体功能、数据源和界面设计尚未定稿。竞品功能与 UI 调研见 [docs/0001-pc-app-store-research.md](docs/0001-pc-app-store-research.md)，初步 UI 布局方案见 [docs/0002-ui-layout-design.md](docs/0002-ui-layout-design.md)。
+第一版为 UI 骨架：首页、分类、详情、下载管理、设置页面，以及模拟下载、校验、安装状态机已经完成，界面按组件和分层组织，支持 1200 × 760 默认窗口和 960 × 640 最小窗口。当前不接真实数据源；竞品功能与 UI 调研见 [docs/0001-pc-app-store-research.md](docs/0001-pc-app-store-research.md)，初步 UI 布局方案见 [docs/0002-ui-layout-design.md](docs/0002-ui-layout-design.md)。
 
 ## 说明
 
