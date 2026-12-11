@@ -22,7 +22,7 @@ AAA-Store 是一个使用 [nsgo](https://github.com/nsgo-dev/nsgo) 库开发的�
 
 ## 当前状态
 
-项目处于初始化与方案调研阶段，具体功能、数据源和界面设计尚未定稿。竞品功能与 UI 调研见 [docs/0001-pc-app-store-research.md](docs/0001-pc-app-store-research.md)。
+项目处于初始化与方案设计阶段，具体功能、数据源和界面设计尚未定稿。竞品功能与 UI 调研见 [docs/0001-pc-app-store-research.md](docs/0001-pc-app-store-research.md)，初步 UI 布局方案见 [docs/0002-ui-layout-design.md](docs/0002-ui-layout-design.md)。
 
 ## 说明
 
